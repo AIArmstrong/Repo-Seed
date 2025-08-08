@@ -1,0 +1,407 @@
+{
+  "_comment": "Universal Project Configuration Template - Customize for your specific project needs",
+  
+  "project": {
+    "name": "Your Project Name",
+    "version": "1.0.0",
+    "description": "Brief description of your project",
+    "type": "web_application",
+    "_type_options": ["web_application", "mobile_application", "data_pipeline", "enterprise_system", "api_service", "desktop_application"],
+    "repository": "https://github.com/your-org/your-project",
+    "created_date": "YYYY-MM-DD",
+    "team_lead": "Your Name",
+    "organization": "Your Organization"
+  },
+  
+  "bmad_configuration": {
+    "enabled": true,
+    "compliance_target": 95,
+    "quality_gates": {
+      "build_phase": {
+        "enabled": true,
+        "quality_threshold": 95,
+        "custom_gates": []
+      },
+      "measure_phase": {
+        "enabled": true,
+        "quality_threshold": 92,
+        "custom_gates": []
+      },
+      "analyze_phase": {
+        "enabled": true,
+        "quality_threshold": 94,
+        "custom_gates": []
+      },
+      "deploy_phase": {
+        "enabled": true,
+        "quality_threshold": 96,
+        "custom_gates": []
+      }
+    },
+    "evidence_based_decisions": {
+      "enabled": true,
+      "confidence_range": {
+        "minimum": 70,
+        "maximum": 95
+      },
+      "decision_logging": true,
+      "rationale_required": true
+    }
+  },
+  
+  "technology_stack": {
+    "primary_language": "javascript",
+    "_language_options": ["javascript", "typescript", "python", "java", "csharp", "go", "rust", "php"],
+    "framework": "react",
+    "database": "postgresql",
+    "infrastructure": "cloud",
+    "_infrastructure_options": ["cloud", "on_premise", "hybrid"],
+    "cloud_provider": "aws",
+    "_cloud_options": ["aws", "azure", "gcp", "other"],
+    "additional_technologies": [
+      "docker",
+      "kubernetes",
+      "redis",
+      "nginx"
+    ]
+  },
+  
+  "development_environment": {
+    "ide_preferences": ["vscode", "intellij"],
+    "package_manager": "npm",
+    "_package_managers": ["npm", "yarn", "pip", "maven", "gradle", "go mod"],
+    "version_control": "git",
+    "branching_strategy": "gitflow",
+    "_branching_strategies": ["gitflow", "github_flow", "gitlab_flow", "trunk_based"],
+    "code_formatting": {
+      "enabled": true,
+      "tool": "prettier",
+      "_tools": ["prettier", "eslint", "black", "gofmt"]
+    }
+  },
+  
+  "quality_standards": {
+    "code_quality": {
+      "minimum_test_coverage": 80,
+      "code_review_required": true,
+      "static_analysis_enabled": true,
+      "linting_enabled": true,
+      "documentation_required": true
+    },
+    "security": {
+      "security_scanning": true,
+      "dependency_vulnerability_checking": true,
+      "secure_coding_standards": true,
+      "security_review_required": true
+    },
+    "performance": {
+      "performance_testing": true,
+      "performance_budgets": true,
+      "monitoring_required": true,
+      "optimization_requirements": true
+    }
+  },
+  
+  "testing_configuration": {
+    "unit_testing": {
+      "enabled": true,
+      "framework": "jest",
+      "_frameworks": ["jest", "pytest", "junit", "go test", "nunit"],
+      "minimum_coverage": 80
+    },
+    "integration_testing": {
+      "enabled": true,
+      "framework": "cypress",
+      "_frameworks": ["cypress", "selenium", "playwright", "testcafe"]
+    },
+    "end_to_end_testing": {
+      "enabled": true,
+      "framework": "cypress",
+      "environments": ["staging", "production"]
+    },
+    "performance_testing": {
+      "enabled": true,
+      "tools": ["k6", "jmeter"],
+      "load_testing": true,
+      "stress_testing": true
+    },
+    "security_testing": {
+      "enabled": true,
+      "vulnerability_scanning": true,
+      "penetration_testing": false,
+      "_penetration_testing": "Enable for production systems"
+    }
+  },
+  
+  "deployment_configuration": {
+    "strategy": "blue_green",
+    "_strategies": ["blue_green", "rolling", "canary", "recreate"],
+    "environments": [
+      {
+        "name": "development",
+        "url": "https://dev.yourproject.com",
+        "auto_deploy": true,
+        "branch": "develop"
+      },
+      {
+        "name": "staging",
+        "url": "https://staging.yourproject.com",
+        "auto_deploy": false,
+        "branch": "main",
+        "approval_required": true
+      },
+      {
+        "name": "production",
+        "url": "https://yourproject.com",
+        "auto_deploy": false,
+        "branch": "main",
+        "approval_required": true,
+        "rollback_enabled": true
+      }
+    ],
+    "infrastructure_as_code": {
+      "enabled": true,
+      "tool": "terraform",
+      "_tools": ["terraform", "cloudformation", "pulumi", "ansible"]
+    },
+    "containerization": {
+      "enabled": true,
+      "tool": "docker",
+      "orchestration": "kubernetes",
+      "_orchestration_options": ["kubernetes", "docker_swarm", "ecs", "none"]
+    }
+  },
+  
+  "monitoring_and_observability": {
+    "performance_monitoring": {
+      "enabled": true,
+      "tool": "datadog",
+      "_tools": ["datadog", "new_relic", "dynatrace", "prometheus_grafana"],
+      "metrics": ["response_time", "throughput", "error_rate", "resource_utilization"]
+    },
+    "error_tracking": {
+      "enabled": true,
+      "tool": "sentry",
+      "_tools": ["sentry", "rollbar", "bugsnag", "airbrake"],
+      "alert_thresholds": {
+        "error_rate": 1.0,
+        "new_errors": true
+      }
+    },
+    "logging": {
+      "enabled": true,
+      "tool": "elk_stack",
+      "_tools": ["elk_stack", "splunk", "datadog_logs", "cloudwatch"],
+      "log_levels": ["error", "warn", "info", "debug"],
+      "retention_period": "30_days"
+    },
+    "user_analytics": {
+      "enabled": true,
+      "tool": "google_analytics",
+      "_tools": ["google_analytics", "mixpanel", "amplitude", "segment"],
+      "privacy_compliant": true
+    }
+  },
+  
+  "security_configuration": {
+    "authentication": {
+      "method": "oauth2",
+      "_methods": ["oauth2", "jwt", "session_based", "saml", "ldap"],
+      "provider": "auth0",
+      "_providers": ["auth0", "cognito", "firebase_auth", "custom"]
+    },
+    "authorization": {
+      "model": "rbac",
+      "_models": ["rbac", "abac", "acl", "custom"],
+      "fine_grained_permissions": true
+    },
+    "data_encryption": {
+      "at_rest": true,
+      "in_transit": true,
+      "key_management": "aws_kms",
+      "_key_management": ["aws_kms", "azure_key_vault", "hashicorp_vault", "custom"]
+    },
+    "compliance": {
+      "requirements": ["gdpr", "ccpa"],
+      "_options": ["gdpr", "ccpa", "hipaa", "sox", "pci_dss", "iso_27001"],
+      "audit_logging": true,
+      "data_retention_policy": true
+    }
+  },
+  
+  "database_configuration": {
+    "primary_database": {
+      "type": "postgresql",
+      "_types": ["postgresql", "mysql", "mongodb", "redis", "elasticsearch"],
+      "version": "14",
+      "connection_pooling": true,
+      "backup_strategy": "daily",
+      "replication": "read_replicas"
+    },
+    "caching": {
+      "enabled": true,
+      "type": "redis",
+      "_types": ["redis", "memcached", "application_cache"],
+      "ttl_default": 3600,
+      "cache_strategies": ["write_through", "write_behind"]
+    },
+    "migrations": {
+      "tool": "flyway",
+      "_tools": ["flyway", "liquibase", "alembic", "migrate"],
+      "versioning_strategy": "sequential",
+      "rollback_enabled": true
+    }
+  },
+  
+  "api_configuration": {
+    "api_type": "rest",
+    "_api_types": ["rest", "graphql", "grpc", "soap"],
+    "versioning": {
+      "strategy": "url_path",
+      "_strategies": ["url_path", "header", "query_parameter"],
+      "current_version": "v1"
+    },
+    "documentation": {
+      "tool": "swagger",
+      "_tools": ["swagger", "postman", "insomnia", "api_blueprint"],
+      "auto_generated": true,
+      "interactive": true
+    },
+    "rate_limiting": {
+      "enabled": true,
+      "strategy": "sliding_window",
+      "limits": {
+        "authenticated": 1000,
+        "anonymous": 100
+      }
+    }
+  },
+  
+  "team_configuration": {
+    "team_size": 5,
+    "roles": [
+      {
+        "title": "Project Lead",
+        "responsibilities": ["project_coordination", "stakeholder_communication", "resource_allocation"]
+      },
+      {
+        "title": "Technical Lead",
+        "responsibilities": ["architecture", "code_review", "technical_standards"]
+      },
+      {
+        "title": "Developers",
+        "count": 2,
+        "responsibilities": ["feature_development", "testing", "documentation"]
+      },
+      {
+        "title": "QA Engineer",
+        "responsibilities": ["test_planning", "quality_assurance", "automation"]
+      },
+      {
+        "title": "DevOps Engineer",
+        "responsibilities": ["infrastructure", "deployment", "monitoring"]
+      }
+    ],
+    "communication": {
+      "daily_standups": true,
+      "sprint_planning": true,
+      "retrospectives": true,
+      "code_reviews": true
+    }
+  },
+  
+  "project_management": {
+    "methodology": "scrum",
+    "_methodologies": ["scrum", "kanban", "waterfall", "lean", "hybrid"],
+    "sprint_duration": 14,
+    "planning_tools": ["jira", "github_projects"],
+    "time_tracking": false,
+    "documentation_tools": ["confluence", "notion", "github_wiki"]
+  },
+  
+  "business_configuration": {
+    "target_users": ["developers", "project_managers", "business_users"],
+    "success_metrics": [
+      {
+        "name": "user_adoption",
+        "target": "80%",
+        "measurement": "monthly_active_users"
+      },
+      {
+        "name": "performance",
+        "target": "< 200ms",
+        "measurement": "average_response_time"
+      },
+      {
+        "name": "quality",
+        "target": "< 0.1%",
+        "measurement": "error_rate"
+      }
+    ],
+    "budget": {
+      "development": 100000,
+      "infrastructure": 12000,
+      "tools_and_licenses": 5000,
+      "currency": "USD",
+      "period": "annual"
+    }
+  },
+  
+  "compliance_and_governance": {
+    "code_review_requirements": {
+      "minimum_reviewers": 2,
+      "approval_required_from": ["technical_lead"],
+      "automated_checks": true
+    },
+    "deployment_approvals": {
+      "staging": ["technical_lead"],
+      "production": ["technical_lead", "project_lead"]
+    },
+    "change_management": {
+      "change_approval_process": true,
+      "rollback_procedures": true,
+      "change_documentation": true
+    },
+    "risk_management": {
+      "risk_assessment": true,
+      "mitigation_strategies": true,
+      "regular_review": "monthly"
+    }
+  },
+  
+  "customization": {
+    "project_specific_requirements": [
+      "Add any specific requirements unique to your project"
+    ],
+    "additional_quality_gates": [
+      "Add any additional quality gates beyond standard B-MAD gates"
+    ],
+    "custom_workflows": [
+      "Document any custom workflows or processes"
+    ],
+    "integration_requirements": [
+      "List any specific system integrations required"
+    ]
+  },
+  
+  "success_criteria": {
+    "technical_criteria": [
+      "System meets all performance requirements",
+      "Test coverage exceeds 80%",
+      "Security vulnerabilities addressed",
+      "All B-MAD quality gates passed"
+    ],
+    "business_criteria": [
+      "User adoption targets met",
+      "Business value delivered",
+      "ROI targets achieved",
+      "Stakeholder satisfaction > 90%"
+    ],
+    "operational_criteria": [
+      "System deployed successfully to production",
+      "Monitoring and alerting operational",
+      "Support processes established",
+      "Documentation complete and accurate"
+    ]
+  }
+}

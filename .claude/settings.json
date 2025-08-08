@@ -1,0 +1,360 @@
+{
+  "project_metadata": {
+    "name": "Universal Project Foundation",
+    "version": "1.0.0",
+    "framework": "B-MAD",
+    "created_date": "2025-08-08",
+    "foundation_type": "universal_seed"
+  },
+  
+  "bmad_configuration": {
+    "compliance_target": 95,
+    "quality_gates_enabled": true,
+    "evidence_based_decisions": true,
+    "confidence_scoring_range": {
+      "minimum": 70,
+      "maximum": 95
+    },
+    "phase_validation": {
+      "build_phase": {
+        "enabled": true,
+        "quality_threshold": 95,
+        "required_gates": [
+          "requirements_validation",
+          "architecture_review",
+          "code_quality_check",
+          "test_coverage_validation",
+          "security_review",
+          "documentation_complete"
+        ]
+      },
+      "measure_phase": {
+        "enabled": true,
+        "quality_threshold": 92,
+        "required_gates": [
+          "monitoring_infrastructure",
+          "performance_baseline",
+          "quality_metrics_collection",
+          "alert_systems_configured",
+          "dashboard_accessibility"
+        ]
+      },
+      "analyze_phase": {
+        "enabled": true,
+        "quality_threshold": 94,
+        "required_gates": [
+          "comprehensive_analysis",
+          "root_cause_identification",
+          "optimization_opportunities",
+          "evidence_based_recommendations",
+          "confidence_scoring"
+        ]
+      },
+      "deploy_phase": {
+        "enabled": true,
+        "quality_threshold": 96,
+        "required_gates": [
+          "environment_validation",
+          "rollback_procedures_tested",
+          "deployment_success",
+          "performance_requirements",
+          "security_validation",
+          "user_acceptance"
+        ]
+      }
+    }
+  },
+  
+  "agent_coordination": {
+    "coordination_enabled": true,
+    "primary_coordinator": "coordinator",
+    "available_agents": [
+      {
+        "name": "coordinator",
+        "role": "Strategic coordination and orchestration",
+        "capabilities": [
+          "project_planning",
+          "resource_allocation",
+          "workflow_coordination",
+          "quality_assurance_coordination"
+        ],
+        "priority": 1
+      },
+      {
+        "name": "implementer",
+        "role": "Systematic implementation and development",
+        "capabilities": [
+          "code_development",
+          "system_implementation",
+          "quality_validation",
+          "technical_documentation"
+        ],
+        "priority": 2
+      },
+      {
+        "name": "validator",
+        "role": "Quality assurance and validation",
+        "capabilities": [
+          "quality_gate_validation",
+          "compliance_checking",
+          "testing_coordination",
+          "standards_enforcement"
+        ],
+        "priority": 2
+      }
+    ],
+    "handoff_protocols": {
+      "enabled": true,
+      "documentation_required": true,
+      "validation_checkpoints": true,
+      "context_preservation": true
+    }
+  },
+  
+  "quality_standards": {
+    "code_quality": {
+      "enabled": true,
+      "standards_framework": "language_specific",
+      "minimum_test_coverage": 80,
+      "code_review_required": true,
+      "static_analysis_enabled": true,
+      "documentation_required": true
+    },
+    "project_standards": {
+      "enabled": true,
+      "modular_architecture": true,
+      "configuration_management": true,
+      "version_control_required": true,
+      "deployment_automation": true
+    },
+    "documentation_standards": {
+      "enabled": true,
+      "comprehensive_documentation": true,
+      "user_documentation": true,
+      "api_documentation": true,
+      "troubleshooting_guides": true
+    }
+  },
+  
+  "context_engineering": {
+    "enabled": true,
+    "comprehensive_context": true,
+    "example_libraries": true,
+    "pattern_documentation": true,
+    "decision_context": true,
+    "validation_mechanisms": true,
+    "context_templates": {
+      "feature_request": "templates/feature-request.md",
+      "prp_template": "templates/prp-template.md",
+      "quality_checklist": "templates/quality-checklist.md"
+    }
+  },
+  
+  "development_workflow": {
+    "workflow_framework": "bmad_cycle",
+    "parallel_execution_enabled": true,
+    "automated_validation": true,
+    "continuous_monitoring": true,
+    "feedback_integration": true,
+    "improvement_cycles": {
+      "enabled": true,
+      "frequency": "after_each_bmad_cycle",
+      "metrics_tracking": true,
+      "lessons_learned_capture": true
+    }
+  },
+  
+  "tool_integration": {
+    "version_control": {
+      "enabled": true,
+      "system": "git",
+      "branching_strategy": "feature_branches",
+      "commit_standards": true
+    },
+    "build_automation": {
+      "enabled": true,
+      "continuous_integration": true,
+      "automated_testing": true,
+      "quality_gates_integration": true
+    },
+    "monitoring": {
+      "enabled": true,
+      "performance_monitoring": true,
+      "error_tracking": true,
+      "user_analytics": true,
+      "business_metrics": true
+    },
+    "deployment": {
+      "enabled": true,
+      "automated_deployment": true,
+      "rollback_capabilities": true,
+      "environment_management": true
+    }
+  },
+  
+  "customization": {
+    "project_type_templates": {
+      "web_application": {
+        "enabled": true,
+        "specific_requirements": [
+          "browser_compatibility",
+          "responsive_design",
+          "seo_optimization",
+          "accessibility_compliance"
+        ]
+      },
+      "mobile_application": {
+        "enabled": true,
+        "specific_requirements": [
+          "device_compatibility",
+          "app_store_compliance",
+          "battery_optimization",
+          "offline_functionality"
+        ]
+      },
+      "data_pipeline": {
+        "enabled": true,
+        "specific_requirements": [
+          "data_quality_validation",
+          "privacy_compliance",
+          "processing_performance",
+          "scalability_requirements"
+        ]
+      },
+      "enterprise_system": {
+        "enabled": true,
+        "specific_requirements": [
+          "integration_compliance",
+          "audit_trail_validation",
+          "disaster_recovery",
+          "security_compliance"
+        ]
+      }
+    },
+    "domain_specific_standards": {
+      "enabled": true,
+      "customizable_quality_gates": true,
+      "additional_validation_rules": true,
+      "domain_specific_metrics": true
+    }
+  },
+  
+  "reporting": {
+    "enabled": true,
+    "automated_reports": true,
+    "compliance_dashboards": true,
+    "progress_tracking": true,
+    "stakeholder_reporting": {
+      "enabled": true,
+      "frequency": "weekly",
+      "executive_summaries": true,
+      "detailed_reports": true
+    },
+    "metrics_collection": {
+      "enabled": true,
+      "performance_metrics": true,
+      "quality_metrics": true,
+      "business_metrics": true,
+      "user_metrics": true
+    }
+  },
+  
+  "collaboration": {
+    "team_coordination": {
+      "enabled": true,
+      "role_based_permissions": true,
+      "communication_protocols": true,
+      "conflict_resolution": true
+    },
+    "knowledge_sharing": {
+      "enabled": true,
+      "documentation_sharing": true,
+      "lessons_learned": true,
+      "best_practices": true
+    },
+    "stakeholder_engagement": {
+      "enabled": true,
+      "regular_updates": true,
+      "feedback_collection": true,
+      "requirement_validation": true
+    }
+  },
+  
+  "security": {
+    "security_standards": {
+      "enabled": true,
+      "secure_by_design": true,
+      "vulnerability_scanning": true,
+      "dependency_checking": true
+    },
+    "access_control": {
+      "enabled": true,
+      "role_based_access": true,
+      "audit_logging": true,
+      "secure_configuration": true
+    },
+    "data_protection": {
+      "enabled": true,
+      "encryption_standards": true,
+      "privacy_compliance": true,
+      "data_handling_policies": true
+    }
+  },
+  
+  "performance": {
+    "optimization_targets": {
+      "development_efficiency": 65,
+      "first_attempt_success_rate": 95,
+      "quality_compliance_rate": 90,
+      "stakeholder_satisfaction": 90
+    },
+    "monitoring": {
+      "enabled": true,
+      "real_time_monitoring": true,
+      "performance_baselines": true,
+      "trend_analysis": true
+    },
+    "improvement": {
+      "continuous_improvement": true,
+      "performance_optimization": true,
+      "efficiency_tracking": true,
+      "bottleneck_identification": true
+    }
+  },
+  
+  "validation": {
+    "settings_validation": {
+      "enabled": true,
+      "schema_validation": true,
+      "consistency_checking": true,
+      "completeness_validation": true
+    },
+    "runtime_validation": {
+      "enabled": true,
+      "configuration_validation": true,
+      "dependency_validation": true,
+      "environment_validation": true
+    }
+  },
+  
+  "extensions": {
+    "plugin_system": {
+      "enabled": true,
+      "custom_commands": true,
+      "custom_agents": true,
+      "custom_quality_gates": true
+    },
+    "integration_hooks": {
+      "enabled": true,
+      "pre_execution_hooks": true,
+      "post_execution_hooks": true,
+      "validation_hooks": true
+    },
+    "customization_framework": {
+      "enabled": true,
+      "template_customization": true,
+      "workflow_customization": true,
+      "standards_customization": true
+    }
+  }
+}
