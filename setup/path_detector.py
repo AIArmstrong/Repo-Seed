@@ -87,13 +87,35 @@ class PathDetector:
             "instructions_dir": str(self.repo_root / ".claude" / "instructions"),
             "agents_dir": str(self.repo_root / ".claude" / "agents"),
             
-            # Roman Dependencies paths
-            "roman_dependencies": str(self.repo_root / "Roman Dependencies"),
-            "roman_foundation": str(self.repo_root / "Roman Dependencies" / "foundation_layer"),
-            "roman_executive": str(self.repo_root / "Roman Dependencies" / "executive_layer"),
-            "roman_integration": str(self.repo_root / "Roman Dependencies" / "integration_layer"),
-            "roman_framework": str(self.repo_root / "Roman Dependencies" / "framework"),
-            "roman_workflows": str(self.repo_root / "Roman Dependencies" / "workflows"),
+            # Layered Architecture paths (v2.0)
+            "foundation_layer": str(self.repo_root / "foundation"),
+            "intelligence_layer": str(self.repo_root / "intelligence"),
+            "workflows_layer": str(self.repo_root / "workflows"),
+            "config_layer": str(self.repo_root / "config"),
+            "extensions_layer": str(self.repo_root / "extensions"),
+            
+            # BMAD Core paths (in foundation layer)
+            "bmad_core": str(self.repo_root / "foundation" / "bmad-core"),
+            "bmad_templates": str(self.repo_root / "foundation" / "bmad-core" / "templates"),
+            "bmad_agents": str(self.repo_root / "foundation" / "bmad-core" / "agents"),
+            "bmad_tasks": str(self.repo_root / "foundation" / "bmad-core" / "tasks"),
+            
+            # Roman Dependencies paths (in intelligence layer)
+            "roman_dependencies": str(self.repo_root / "intelligence" / "roman-core"),
+            "roman_foundation": str(self.repo_root / "intelligence" / "roman-core" / "foundation_layer"),
+            "roman_executive": str(self.repo_root / "intelligence" / "roman-core" / "executive_layer"),
+            "roman_integration": str(self.repo_root / "intelligence" / "roman-core" / "integration_layer"),
+            "roman_framework": str(self.repo_root / "intelligence" / "roman-core" / "framework"),
+            "roman_workflows": str(self.repo_root / "intelligence" / "roman-core" / "workflows"),
+            
+            # Legacy Roman Dependencies paths (backward compatibility)
+            "roman_dependencies_legacy": str(self.repo_root / "Roman Dependencies"),
+            
+            # Workflow and Config paths
+            "tool_catalog": str(self.repo_root / "workflows" / "tool-catalog.yaml"),
+            "mcp_config": str(self.repo_root / "config" / "mcp-servers"),
+            "claude_config": str(self.repo_root / "config" / "claude"),
+            "feedback_systems": str(self.repo_root / "extensions" / "feedback-systems"),
             
             # Infrastructure paths
             "logs_dir": str(self.repo_root / "logs"),
@@ -250,20 +272,26 @@ class PathDetector:
             if not (self.repo_root / file_path).exists():
                 issues.append(f"Missing {description}: {file_path}")
                 
-        # Required directories
+        # Required directories (v2.0 layered architecture)
         required_dirs = [
             (".claude", "Claude command system"),
             (".claude/commands", "Command definitions"),
             (".claude/instructions", "Instruction files"),
-            ("Roman Dependencies", "Roman Dependencies system"),
-            ("setup", "Setup system")
+            ("foundation", "Foundation layer"),
+            ("intelligence", "Intelligence layer"),
+            ("workflows", "Workflows layer"),
+            ("config", "Config layer"),
+            ("extensions", "Extensions layer"),
+            ("setup", "Setup system"),
+            # Legacy compatibility
+            ("Roman Dependencies", "Legacy Roman Dependencies (compatibility)"),
         ]
         
         for dir_path, description in required_dirs:
             if not (self.repo_root / dir_path).exists():
                 issues.append(f"Missing {description} directory: {dir_path}")
                 
-        # Check for critical Roman Dependencies components
+        # Check for critical Roman Dependencies components (in intelligence layer)
         roman_components = [
             ("foundation_layer", "Foundation layer"),
             ("executive_layer", "Executive layer"),
@@ -271,11 +299,32 @@ class PathDetector:
             ("framework", "Framework documentation")
         ]
         
-        roman_root = self.repo_root / "Roman Dependencies"
+        # Check intelligence layer Roman Dependencies first
+        roman_root = self.repo_root / "intelligence" / "roman-core"
         if roman_root.exists():
             for component, description in roman_components:
                 if not (roman_root / component).exists():
+                    issues.append(f"Missing Roman {description}: intelligence/roman-core/{component}")
+        
+        # Check legacy Roman Dependencies for backward compatibility  
+        legacy_roman_root = self.repo_root / "Roman Dependencies"
+        if legacy_roman_root.exists() and not roman_root.exists():
+            for component, description in roman_components:
+                if not (legacy_roman_root / component).exists():
                     issues.append(f"Missing Roman {description}: Roman Dependencies/{component}")
+                    
+        # Check layered architecture components
+        layered_components = [
+            ("foundation/bmad-core", "BMAD core configuration"),
+            ("intelligence/roman-core", "Roman Dependencies"),
+            ("workflows/tool-catalog.yaml", "Tool catalog"),
+            ("config/claude", "Claude configuration"),
+            ("config/mcp-servers", "MCP server configuration")
+        ]
+        
+        for component, description in layered_components:
+            if not (self.repo_root / component).exists():
+                issues.append(f"Missing layered architecture {description}: {component}")
                     
         return len(issues) == 0, issues
         

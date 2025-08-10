@@ -26,13 +26,20 @@ class RomanConfigurator:
     
     def __init__(self, repo_root: Path):
         """
-        Initialize Roman configurator
+        Initialize Roman configurator (v2.0 layered architecture aware)
         
         Args:
             repo_root: Repository root directory
         """
         self.repo_root = Path(repo_root).resolve()
-        self.roman_root = self.repo_root / "Roman Dependencies"
+        # Check for layered architecture first, fallback to legacy
+        self.roman_root = self.repo_root / "intelligence" / "roman-core"
+        self.legacy_roman_root = self.repo_root / "Roman Dependencies"
+        
+        # Use intelligence layer if it exists, otherwise legacy
+        if not self.roman_root.exists() and self.legacy_roman_root.exists():
+            self.roman_root = self.legacy_roman_root
+            
         self.update_results = {"files_updated": 0, "changes": []}
         
     def update_all_paths(self, new_base_path: str) -> Dict[str, Any]:
@@ -143,39 +150,53 @@ class RomanConfigurator:
         return changes
         
     def _get_path_replacements(self, new_base_path: str) -> Dict[str, str]:
-        """Get path replacement mappings"""
+        """Get path replacement mappings (v2.0 layered architecture)"""
         return {
             # AAI path replacements
             "/mnt/c/Users/Brandon/AAI": new_base_path,
             "C:/Users/Brandon/AAI": new_base_path,
             "/mnt/c/Users/Brandon/SeedTest/Repo-Seed": new_base_path,
             
-            # Specific subdirectory replacements
+            # Specific subdirectory replacements (v2.0 layered architecture)
             "/mnt/c/Users/Brandon/AAI/brain": f"{new_base_path}/.claude",
             "/mnt/c/Users/Brandon/AAI/brain/logs": f"{new_base_path}/logs", 
-            "/mnt/c/Users/Brandon/AAI/brain/modules": f"{new_base_path}/Roman Dependencies/foundation_layer",
+            "/mnt/c/Users/Brandon/AAI/brain/modules": f"{new_base_path}/intelligence/roman-core/foundation_layer",
             "/mnt/c/Users/Brandon/AAI/brain/instructions": f"{new_base_path}/.claude/instructions",
             "/mnt/c/Users/Brandon/AAI/.claude/commands": f"{new_base_path}/.claude/commands",
             "/mnt/c/Users/Brandon/AAI/dashboards": f"{new_base_path}/dashboards",
             "/mnt/c/Users/Brandon/AAI/ottomator-agents": f"{new_base_path}/.claude/agents",
             
-            # AI-Intelligence path replacements
+            # AI-Intelligence path replacements (v2.0 layered architecture)
             "AI-Intelligence/brain/instructions": ".claude/instructions",
-            "AI-Intelligence/brain/modules": "Roman Dependencies/foundation_layer",
+            "AI-Intelligence/brain/modules": "intelligence/roman-core/foundation_layer",
             "AI-Intelligence/brain/standards": "standards",
             "AI-Intelligence/brain/workflows": ".claude/instructions",
             
-            # Legacy path replacements
+            # Legacy path replacements (backward compatibility)
             "/AI-Intelligence/brain/logs": f"{new_base_path}/logs",
-            "/AI-Intelligence/brain/cache": f"{new_base_path}/cache"
+            "/AI-Intelligence/brain/cache": f"{new_base_path}/cache",
+            "Roman Dependencies/foundation_layer": f"{new_base_path}/intelligence/roman-core/foundation_layer",
+            "Roman Dependencies/executive_layer": f"{new_base_path}/intelligence/roman-core/executive_layer",
+            "Roman Dependencies/integration_layer": f"{new_base_path}/intelligence/roman-core/integration_layer",
+            
+            # Layered architecture specific replacements
+            "/foundation/bmad-core": f"{new_base_path}/foundation/bmad-core",
+            "/intelligence/roman-core": f"{new_base_path}/intelligence/roman-core",
+            "/workflows/tool-catalog.yaml": f"{new_base_path}/workflows/tool-catalog.yaml",
+            "/config/claude": f"{new_base_path}/config/claude",
+            "/config/mcp-servers": f"{new_base_path}/config/mcp-servers"
         }
         
     def _get_regex_replacements(self, new_base_path: str) -> Dict[str, str]:
-        """Get regex-based replacement patterns"""
+        """Get regex-based replacement patterns (v2.0 layered architecture)"""
         return {
-            # sys.path.append patterns
+            # sys.path.append patterns (v2.0 intelligence layer)
             r"sys\.path\.append\(['\"]\/mnt\/c\/Users\/Brandon\/AAI[^'\"]*['\"]\)": 
-                f"sys.path.append('{new_base_path}/Roman Dependencies/foundation_layer')",
+                f"sys.path.append('{new_base_path}/intelligence/roman-core/foundation_layer')",
+                
+            # Legacy sys.path.append patterns
+            r"sys\.path\.append\([^)]*Roman Dependencies\/foundation_layer[^)]*\)": 
+                f"sys.path.append('{new_base_path}/intelligence/roman-core/foundation_layer')",
                 
             # Log file path patterns  
             r"Path\(['\"]\/mnt\/c\/Users\/Brandon\/AAI\/brain\/logs\/[^'\"]*['\"]\)":
@@ -187,7 +208,15 @@ class RomanConfigurator:
                 
             # Environment variable defaults
             r"os\.getenv\(['\"]AAI_BASE_PATH['\"]\s*,\s*['\"]\/mnt\/c\/Users\/Brandon\/AAI['\"]\)":
-                f"os.getenv('AAI_BASE_PATH', '{new_base_path}')"
+                f"os.getenv('AAI_BASE_PATH', '{new_base_path}')",
+                
+            # Roman Dependencies module path patterns
+            r"['\"]Roman Dependencies\/foundation_layer['\"]":
+                f"'{new_base_path}/intelligence/roman-core/foundation_layer'",
+                
+            # BMAD core path patterns
+            r"['\"]\.bmad-core['\"]":
+                f"'{new_base_path}/foundation/bmad-core'"
         }
         
     def _update_framework_files(self, new_base_path: str) -> Dict[str, Any]:

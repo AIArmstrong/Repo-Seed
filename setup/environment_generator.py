@@ -79,18 +79,39 @@ class EnvironmentGenerator:
         return config
         
     def _generate_roman_paths(self, base_path: str) -> Dict[str, str]:
-        """Generate Roman Dependencies compatible paths"""
+        """Generate Roman Dependencies compatible paths (v2.0 layered architecture)"""
         return {
             # Core Roman system paths for backward compatibility
             "AAI_BASE_PATH": base_path,
             "AAI_BRAIN_PATH": f"{base_path}/.claude",
-            "AAI_MODULES_PATH": f"{base_path}/Roman Dependencies/foundation_layer",
+            "AAI_MODULES_PATH": f"{base_path}/intelligence/roman-core/foundation_layer",
             "AAI_INSTRUCTIONS_PATH": f"{base_path}/.claude/instructions",
-            "AAI_STANDARDS_PATH": f"{base_path}/standards"
+            "AAI_STANDARDS_PATH": f"{base_path}/standards",
+            
+            # Layered architecture paths (v2.0)
+            "UPF_FOUNDATION_LAYER": f"{base_path}/foundation",
+            "UPF_INTELLIGENCE_LAYER": f"{base_path}/intelligence",
+            "UPF_WORKFLOWS_LAYER": f"{base_path}/workflows",
+            "UPF_CONFIG_LAYER": f"{base_path}/config",
+            "UPF_EXTENSIONS_LAYER": f"{base_path}/extensions",
+            
+            # BMAD Core paths
+            "BMAD_CORE_PATH": f"{base_path}/foundation/bmad-core",
+            "BMAD_TEMPLATES_PATH": f"{base_path}/foundation/bmad-core/templates",
+            "BMAD_AGENTS_PATH": f"{base_path}/foundation/bmad-core/agents",
+            "BMAD_TASKS_PATH": f"{base_path}/foundation/bmad-core/tasks",
+            
+            # Roman Dependencies (new location)
+            "ROMAN_CORE_PATH": f"{base_path}/intelligence/roman-core",
+            "ROMAN_FOUNDATION_PATH": f"{base_path}/intelligence/roman-core/foundation_layer",
+            "ROMAN_INTEGRATION_PATH": f"{base_path}/intelligence/roman-core/integration_layer",
+            
+            # Legacy compatibility
+            "AAI_MODULES_PATH_LEGACY": f"{base_path}/Roman Dependencies/foundation_layer"
         }
         
     def _generate_infrastructure_paths(self, base_path: str) -> Dict[str, str]:
-        """Generate infrastructure and logging paths"""
+        """Generate infrastructure and logging paths (v2.0 layered architecture)"""
         return {
             # Infrastructure directories
             "AAI_LOGS_PATH": f"{base_path}/logs",
@@ -98,6 +119,12 @@ class EnvironmentGenerator:
             "AAI_CACHE_PATH": f"{base_path}/cache",
             "AAI_AGENTS_PATH": f"{base_path}/.claude/agents",
             "AAI_RESEARCH_PATH": f"{base_path}/research",
+            
+            # Layered architecture infrastructure
+            "UPF_MCP_SERVERS": f"{base_path}/config/mcp-servers",
+            "UPF_CLAUDE_CONFIG": f"{base_path}/config/claude",
+            "UPF_TOOL_CATALOG": f"{base_path}/workflows/tool-catalog.yaml",
+            "UPF_FEEDBACK_SYSTEMS": f"{base_path}/extensions/feedback-systems",
             
             # Extended infrastructure
             "UPF_TEMP_PATH": f"{base_path}/temp",
