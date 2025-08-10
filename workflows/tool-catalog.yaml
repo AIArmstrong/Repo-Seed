@@ -1,0 +1,23 @@
+# Swiss Army Knife Tool Catalog v3.0
+primary_tools:
+  - name: "context-prime"
+    purpose: "Load complete project context"
+    priority: 1
+  - name: "commit"  
+    purpose: "Structured git commits"
+    priority: 1
+  - name: "check"
+    purpose: "Quality validation gates" 
+    priority: 1
+
+suggested_tools:
+  - name: "optimize"
+    purpose: "Performance analysis and improvements"
+  - name: "create-pr"
+    purpose: "Streamlined pull request creation"
+  - name: "clean"
+    purpose: "Code formatting and style"
+  - name: "fix-issue"
+    purpose: "GitHub issue resolution"
+  - name: "todo"
+    purpose: "Project task management"

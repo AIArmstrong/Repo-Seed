@@ -1,0 +1,11 @@
+# MCP Server Configuration for Development
+mcp_servers:
+  git_mcp:
+    enabled: true
+    auto_context: true
+  fastapi_mcp:
+    enabled: true
+    auto_expose: true
+  github_mcp:
+    enabled: false
+    requires_setup: true

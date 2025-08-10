@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sequential-thinking__sequentialthinking",
+      "Bash(mkdir:*)",
+      "Bash(find:*)",
+      "WebFetch(domain:github.com)"
+    ],
+    "deny": []
+  }
+}

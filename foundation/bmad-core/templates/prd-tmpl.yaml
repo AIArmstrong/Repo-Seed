@@ -1,0 +1,432 @@
+template:
+  id: prd-template-v3
+  name: Swiss Army Knife AI-Integrated Product Requirements Document
+  version: 3.0
+  output:
+    format: markdown
+    filename: docs/prd.md
+    title: "{{project_name}} Swiss Army Knife AI-Integrated PRD v3.0"
+
+workflow:
+  mode: interactive
+  elicitation: advanced-elicitation
+  mcp_integration: enabled
+  swiss_army_knife_mode: true
+
+sections:
+  - id: swiss-army-knife-context
+    title: Swiss Army Knife AI Integration Context
+    instruction: |
+      CRITICAL: This PRD v3.0 integrates the Swiss Army Knife AI Tool Development Plan with BMAD methodology and Context Engineering. Before proceeding, establish the project's integration profile and available AI toolchain components.
+      
+      The Swiss Army Knife approach transforms traditional development through:
+      - Multi-repository MCP integration (Awesome Claude Code, BMAD Method, UI Components, Git MCP, FastAPI MCP)
+      - AI agent coordination with specialized roles and hierarchical task distribution
+      - Automated context management and knowledge base generation
+      - Cross-phase AI orchestration from ideation through evolution
+    sections:
+      - id: available-components
+        title: Available Swiss Army Knife Components
+        type: checklist
+        instruction: Identify which components are available or need to be initialized for this project
+        items:
+          - "Awesome Claude Code (Personal library of workflows, commands, hooks)"
+          - "BMAD Method (AI-optimized agile methodology with specialized agents)"
+          - "Awesome UI Component Library (Framework-specific component collection)"
+          - "Git MCP (GitHub repo as MCP server for contextual AI access)"
+          - "FastAPI MCP (Application endpoints as MCP tools for AI orchestration)"
+          - "MCP Use Library (Direct LLM to MCP server connections)"
+      - id: ai-coordination-hierarchy
+        title: AI Agent Coordination Hierarchy
+        instruction: |
+          Define the AI agent hierarchy and task distribution model for this project:
+          
+          **Tier 1 - Strategic & Planning Agents**:
+          - Analyst Agent: Brainstorming, research, market analysis
+          - PM Agent: Requirements definition, PRD creation, story management
+          
+          **Tier 2 - Architecture & Design Agents**:
+          - Architect Agent: Tech stack, data models, coding standards, security
+          - UX Expert Agent: Interface design, component selection, user flows
+          
+          **Tier 3 - Execution & Quality Agents**:
+          - Scrum Master Agent: Task sequencing, sprint management, workflow coordination
+          - Developer Agent: Feature implementation, code generation, integration
+          - QA Agent: Testing, validation, quality assurance, refactoring
+          
+          **Cross-Cutting Intelligence Layer**:
+          - AAI Meta-Intelligence: Multi-agent orchestration, learning, telemetry
+          - Context Engineering: Tool access, permissions, MCP coordination
+        elicit: true
+      - id: mcp-integration-profile
+        title: MCP Integration Profile
+        instruction: Define how MCP servers will be utilized throughout the development lifecycle
+        sections:
+          - id: knowledge-base-strategy
+            title: Knowledge Base Strategy
+            instruction: "How will PRD and project artifacts be converted to MCP knowledge bases for AI reference?"
+          - id: git-mcp-configuration
+            title: Git MCP Configuration
+            instruction: "Configuration for turning project repos into MCP servers for AI context"
+          - id: fastapi-mcp-endpoints
+            title: FastAPI MCP Endpoints
+            instruction: "Which application endpoints will be exposed as MCP tools for AI orchestration?"
+
+  - id: goals-context
+    title: Goals and Background Context
+    instruction: |
+      Enhanced with Swiss Army Knife integration - ask if Project Brief document is available. If NO Project Brief exists, STRONGLY recommend creating one first using project-brief-tmpl (provides essential foundation for AI orchestration setup). If Project Brief exists, review and use it to populate Goals and Background Context with specific attention to AI integration opportunities and automation potential.
+    sections:
+      - id: goals
+        title: Goals
+        type: bullet-list
+        instruction: Bullet list of desired outcomes, including specific AI automation and integration goals
+      - id: background
+        title: Background Context
+        type: paragraphs
+        instruction: 1-2 short paragraphs including current landscape, problem context, and how Swiss Army Knife AI integration will enhance the solution
+      - id: ai-integration-objectives
+        title: AI Integration Objectives
+        type: bullet-list
+        instruction: Specific objectives for how AI agents will enhance this project's development and operation
+        examples:
+          - "Automated context management through Git MCP for seamless AI awareness of project evolution"
+          - "FastAPI MCP integration for autonomous backend task execution and API management"
+          - "Component library integration for rapid UI prototyping with consistent design patterns"
+      - id: changelog
+        title: Change Log
+        type: table
+        columns: [Date, Version, Description, Author, AI_Agent_Involved]
+        instruction: Track document versions, changes, and which AI agents contributed to modifications
+
+  - id: requirements
+    title: Requirements
+    instruction: Draft functional and non-functional requirements with AI integration considerations
+    elicit: true
+    sections:
+      - id: functional
+        title: Functional Requirements
+        type: numbered-list
+        prefix: FR
+        instruction: Each requirement includes core functionality plus AI enhancement opportunities
+        examples:
+          - "FR6: The Todo List uses AI to detect and warn against potentially duplicate items, with MCP access to historical patterns via Git MCP integration."
+      - id: non-functional
+        title: Non-Functional Requirements
+        type: numbered-list
+        prefix: NFR
+        instruction: Include performance, scalability, and AI coordination requirements
+        examples:
+          - "NFR1: AWS service usage must aim to stay within free-tier limits while supporting MCP server operations and AI agent coordination."
+          - "NFR2: AI agent response times must be under 3 seconds for interactive development tasks through MCP integration."
+      - id: ai-coordination-requirements
+        title: AI Coordination Requirements
+        type: numbered-list
+        prefix: ACR
+        instruction: Specific requirements for AI agent coordination and MCP integration
+        examples:
+          - "ACR1: All AI agents must have real-time access to project state through Git MCP integration without manual context sharing."
+          - "ACR2: FastAPI MCP must enable AI agents to execute backend operations autonomously with proper error handling and rollback capabilities."
+          - "ACR3: Component library integration must allow AI agents to suggest and implement UI components based on design patterns and project context."
+
+  - id: swiss-army-knife-workflow-integration
+    title: Swiss Army Knife Workflow Integration
+    instruction: |
+      Define how the four-phase Swiss Army Knife workflow integrates with BMAD methodology:
+      
+      **Phase 1: Ideation & Planning** (Maps to BMAD Analyst/PM roles)
+      **Phase 2: Architecture & Blueprinting** (Maps to BMAD Architect role)  
+      **Phase 3: Building & Execution** (Maps to BMAD Dev/SM roles)
+      **Phase 4: Refinement & Evolution** (Maps to BMAD QA/Iteration)
+    elicit: true
+    sections:
+      - id: phase-1-ideation
+        title: "Phase 1: Ideation & Planning Integration"
+        instruction: |
+          Define how Analyst Agent brainstorming integrates with:
+          - Project Brief generation with AI research layer
+          - MCP knowledge base creation from requirements
+          - Operational rules (claw.md) and permissions (settings.local.json) setup
+        template: |
+          **Analyst Agent Responsibilities**: {{analyst_responsibilities}}
+          **Research Layer Integration**: {{research_integration}}
+          **Knowledge Base Generation**: {{knowledge_base_setup}}
+          **Operational Setup**: {{operational_rules}}
+      - id: phase-2-architecture
+        title: "Phase 2: Architecture & Blueprinting Integration"
+        instruction: |
+          Define PM and Architect Agent coordination with:
+          - Requirements sharding for AI reference optimization
+          - Git MCP setup for project structure awareness
+          - Component library integration planning
+        template: |
+          **PM Agent Coordination**: {{pm_coordination}}
+          **Architect Agent Integration**: {{architect_integration}}
+          **Sharding Strategy**: {{sharding_approach}}
+          **Component Library Planning**: {{component_library_integration}}
+      - id: phase-3-execution
+        title: "Phase 3: Building & Execution Integration"
+        instruction: |
+          Define Scrum Master and Developer Agent coordination with:
+          - FastAPI MCP autonomous execution setup
+          - Git Work Trees for parallel AI experimentation
+          - "Always files" reference system for consistent development
+        template: |
+          **Scrum Master Orchestration**: {{sm_orchestration}}
+          **Developer Agent Configuration**: {{dev_agent_setup}}
+          **FastAPI MCP Integration**: {{fastapi_mcp_setup}}
+          **Parallel Experimentation**: {{work_trees_strategy}}
+      - id: phase-4-evolution
+        title: "Phase 4: Refinement & Evolution Integration"
+        instruction: |
+          Define QA Agent and evolution systems with:
+          - Correct Course Command integration for adaptive development
+          - AI learning pattern capture and reuse
+          - Telemetry and token management optimization
+        template: |
+          **QA Agent Evolution**: {{qa_evolution_role}}
+          **Adaptive Development**: {{correct_course_integration}}
+          **Learning Systems**: {{ai_learning_capture}}
+          **Optimization Systems**: {{telemetry_token_management}}
+
+  - id: ui-goals
+    title: User Interface Design Goals with Component Library Integration
+    condition: PRD has UX/UI requirements
+    instruction: |
+      Enhanced UI planning with Awesome UI Component Library integration:
+      
+      1. Assess available component library frameworks and compatibility
+      2. Define component reuse strategy for rapid prototyping
+      3. Plan AI agent integration for automated component selection and implementation
+      4. Consider design system consistency across Swiss Army Knife projects
+    elicit: true
+    choices:
+      accessibility: [None, WCAG AA, WCAG AAA]
+      platforms: [Web Responsive, Mobile Only, Desktop Only, Cross-Platform]
+      component_library_integration: [Full Integration, Partial Integration, Custom Components]
+    sections:
+      - id: ux-vision
+        title: Overall UX Vision with AI Enhancement
+        instruction: Include how AI agents will contribute to user experience through automated interactions
+      - id: component-library-strategy
+        title: Component Library Integration Strategy
+        instruction: Define how Awesome UI Component Library will be utilized for rapid development
+        template: |
+          **Available Component Frameworks**: {{available_frameworks}}
+          **Reuse Strategy**: {{component_reuse_approach}}
+          **AI Agent Selection Logic**: {{ai_component_selection}}
+          **Consistency Requirements**: {{design_system_consistency}}
+      - id: interaction-paradigms
+        title: Key Interaction Paradigms with AI Integration
+        instruction: Include both human-to-system and AI-to-system interaction patterns
+      - id: core-screens
+        title: Core Screens and Views with Component Mapping
+        instruction: List critical screens with anticipated component library mappings
+        examples:
+          - "Login Screen (using AuthComponent from library + AI-generated validation)"
+          - "Main Dashboard (using DashboardGrid + AI-curated widgets)"
+          - "Settings Page (using ConfigForm components + AI preference learning)"
+      - id: accessibility
+        title: "Accessibility: {None|WCAG AA|WCAG AAA|Custom Requirements}"
+      - id: branding
+        title: Branding and Design System Integration
+        instruction: How branding integrates with component library and AI-driven consistency
+      - id: target-platforms
+        title: "Target Device and Platforms: {Web Responsive|Mobile Only|Desktop Only|Cross-Platform}"
+
+  - id: technical-assumptions
+    title: Technical Assumptions with Swiss Army Knife Integration
+    instruction: |
+      Enhanced technical planning with multi-repository and MCP integration:
+      
+      1. Check .bmad-core/data/technical-preferences.yaml for existing preferences
+      2. Assess Swiss Army Knife component compatibility and integration requirements
+      3. Define MCP server hosting and coordination strategy
+      4. Plan AI agent development environment and tool access
+      5. Document ALL technical choices with rationale including AI orchestration impact
+    elicit: true
+    choices:
+      repository: [Swiss Army Knife Multi-Repo, Monorepo, Polyrepo, Hybrid]
+      architecture: [MCP-Integrated Monolith, MCP-Coordinated Microservices, Serverless with MCP, Hybrid]
+      testing: [AI-Enhanced Unit Testing, AI-Coordinated Integration Testing, Full AI Testing Pyramid]
+      mcp_deployment: [Local MCP Servers, Cloud MCP Hosting, Hybrid MCP Strategy]
+    sections:
+      - id: swiss-army-knife-architecture
+        title: Swiss Army Knife Architecture Integration
+        instruction: "CRITICAL DECISION - Document how the multi-repository Swiss Army Knife approach integrates with project architecture"
+        template: |
+          **Repository Strategy**: {{repository_approach}}
+          **MCP Integration Approach**: {{mcp_integration_strategy}}
+          **AI Agent Coordination Architecture**: {{agent_coordination_architecture}}
+          **Component Library Integration**: {{component_library_architecture}}
+      - id: mcp-server-configuration
+        title: MCP Server Configuration and Hosting
+        instruction: "CRITICAL DECISION - Define MCP server deployment and coordination strategy"
+        template: |
+          **Git MCP Configuration**: {{git_mcp_setup}}
+          **FastAPI MCP Deployment**: {{fastapi_mcp_deployment}}
+          **MCP Use Library Integration**: {{mcp_use_library_setup}}
+          **Cross-Server Communication**: {{mcp_coordination_strategy}}
+      - id: ai-agent-environment
+        title: AI Agent Development Environment
+        instruction: "CRITICAL DECISION - Define AI agent access, permissions, and development environment setup"
+        template: |
+          **Agent Access Control**: {{agent_permissions}}
+          **Development Environment Setup**: {{dev_environment}}
+          **Tool Integration Strategy**: {{tool_integration}}
+          **Context Management Approach**: {{context_management}}
+      - id: service-architecture
+        title: Service Architecture with MCP Integration
+        instruction: "CRITICAL DECISION - Document service architecture considering MCP coordination and AI agent access"
+      - id: testing-requirements
+        title: Testing Requirements with AI Integration
+        instruction: "CRITICAL DECISION - Document testing strategy including AI agent validation and MCP integration testing"
+      - id: additional-assumptions
+        title: Additional Technical Assumptions and Swiss Army Knife Requirements
+        instruction: Any additional technical assumptions discovered during planning, with specific attention to AI coordination and MCP integration requirements
+
+  - id: epic-list
+    title: Epic List with Swiss Army Knife Phase Integration
+    instruction: |
+      Present high-level epics that align with Swiss Army Knife workflow phases:
+      
+      CRITICAL: Epics MUST integrate Swiss Army Knife phases while following BMAD best practices:
+      
+      - Epic 1 typically covers Phase 1 (Ideation/Planning) + Phase 2 (Architecture) foundation setup
+      - Subsequent epics cover Phase 3 (Execution) with specific feature delivery
+      - Final epic covers Phase 4 (Evolution) with AI learning integration and optimization
+      - Each epic must consider AI agent coordination and MCP integration requirements
+      - Epic sequencing should enable progressive AI capability enhancement
+    elicit: true
+    examples:
+      - "Epic 1: Swiss Army Knife Foundation & AI Orchestration Setup: Establish MCP integration, AI agent coordination, and core infrastructure with basic functionality"
+      - "Epic 2: Core Feature Implementation with AI Enhancement: Develop primary features using AI agent coordination and component library integration"
+      - "Epic 3: Advanced AI Integration & User Workflows: Enable sophisticated AI-assisted user journeys and business processes"
+      - "Epic 4: Evolution Systems & AI Learning Integration: Implement adaptive development, telemetry, and AI learning pattern capture"
+
+  - id: epic-details
+    title: Epic {{epic_number}} {{epic_title}}
+    repeatable: true
+    instruction: |
+      Enhanced epic planning with Swiss Army Knife integration:
+      
+      For each epic, provide expanded goal including AI agent coordination objectives.
+      
+      CRITICAL STORY SEQUENCING WITH AI INTEGRATION:
+      
+      - Stories must consider AI agent dependencies and coordination requirements
+      - Each story should specify which AI agents are involved and their responsibilities
+      - MCP integration setup stories should precede stories that depend on AI orchestration
+      - Component library integration stories should enable rapid development in subsequent stories
+      - Stories must be sized for AI agent execution with proper context management
+      - Include AI learning and pattern capture considerations in story acceptance criteria
+      - Consider FastAPI MCP integration points for autonomous AI operations
+    elicit: true
+    template: "{{epic_goal}} with AI Integration Objectives: {{ai_integration_objectives}}"
+    sections:
+      - id: ai-coordination-plan
+        title: AI Agent Coordination Plan
+        instruction: Define which AI agents participate in this epic and their coordination model
+        template: |
+          **Primary AI Agents**: {{primary_agents}}
+          **Secondary AI Agents**: {{secondary_agents}}
+          **Coordination Strategy**: {{coordination_approach}}
+          **MCP Integration Points**: {{mcp_integration_points}}
+      - id: story
+        title: Story {{epic_number}}.{{story_number}} {{story_title}}
+        repeatable: true
+        template: |
+          As a {{user_type}},
+          I want {{action}},
+          so that {{benefit}}.
+          
+          **AI Agent Assignment**: {{assigned_ai_agents}}
+          **MCP Integration**: {{mcp_integration_requirements}}
+        sections:
+          - id: acceptance-criteria
+            title: Acceptance Criteria
+            type: numbered-list
+            item_template: "{{criterion_number}}: {{criteria}}"
+            repeatable: true
+            instruction: |
+              Define comprehensive acceptance criteria including:
+              - Functional requirements with AI enhancement specifications
+              - AI agent coordination verification requirements
+              - MCP integration validation criteria
+              - Component library integration verification (if applicable)
+              - Context management and knowledge base update requirements
+          - id: ai-agent-responsibilities
+            title: AI Agent Responsibilities
+            instruction: Define specific responsibilities for each AI agent involved in this story
+            type: bullet-list
+            examples:
+              - "Developer Agent: Implement core functionality using component library patterns"
+              - "Architect Agent: Ensure integration aligns with defined patterns and MCP endpoints"
+              - "QA Agent: Validate AI coordination and MCP integration functionality"
+          - id: mcp-integration-requirements
+            title: MCP Integration Requirements
+            instruction: Specific MCP server interactions and integrations required for this story
+            type: numbered-list
+            prefix: MCP
+            examples:
+              - "MCP1: Git MCP must track all code changes and make them available to subsequent AI agent contexts"
+              - "MCP2: FastAPI MCP endpoints must be updated to support new functionality for AI orchestration"
+
+  - id: swiss-army-knife-optimization
+    title: Swiss Army Knife Optimization Configuration
+    instruction: |
+      Define optimization strategies for the Swiss Army Knife integration:
+      - Token management across multiple AI agents and MCP interactions
+      - Telemetry collection for AI agent performance and coordination
+      - Context optimization strategies for large multi-repository projects
+      - AI learning pattern capture and reuse mechanisms
+    sections:
+      - id: token-management
+        title: Token Management Strategy
+        instruction: Define approach for optimizing AI API costs across Swiss Army Knife operations
+        template: |
+          **Multi-Agent Token Budgeting**: {{token_budgeting_strategy}}
+          **MCP Interaction Optimization**: {{mcp_interaction_optimization}}
+          **Context Sharing Efficiency**: {{context_sharing_approach}}
+          **Cost Monitoring and Alerts**: {{cost_monitoring_setup}}
+      - id: telemetry-configuration
+        title: Telemetry and Performance Monitoring
+        instruction: Define telemetry collection for AI agent coordination and system performance
+        template: |
+          **AI Agent Performance Tracking**: {{agent_performance_metrics}}
+          **MCP Integration Monitoring**: {{mcp_integration_metrics}}
+          **Development Velocity Tracking**: {{velocity_metrics}}
+          **Quality and Success Rate Monitoring**: {{quality_metrics}}
+      - id: learning-systems
+        title: AI Learning and Pattern Capture
+        instruction: Define how AI agents will learn and improve from project execution
+        template: |
+          **Pattern Recognition and Capture**: {{pattern_capture_strategy}}
+          **Cross-Project Knowledge Sharing**: {{knowledge_sharing_approach}}
+          **Adaptive Development Integration**: {{adaptive_development_setup}}
+          **Success Pattern Reuse**: {{pattern_reuse_strategy}}
+
+  - id: checklist-results
+    title: Checklist Results Report
+    instruction: Before running the checklist, offer to output the full updated PRD v3.0. Execute pm-checklist with Swiss Army Knife integration validation and populate results.
+
+  - id: next-steps
+    title: Next Steps with Swiss Army Knife Integration
+    sections:
+      - id: swiss-army-knife-setup
+        title: Swiss Army Knife Environment Setup
+        instruction: Detailed steps for initializing the Swiss Army Knife AI environment for this project
+        template: |
+          **MCP Server Initialization**: {{mcp_server_setup_steps}}
+          **AI Agent Configuration**: {{agent_configuration_steps}}
+          **Component Library Integration**: {{component_library_setup_steps}}
+          **Repository Coordination Setup**: {{repository_coordination_steps}}
+      - id: ux-expert-prompt
+        title: UX Expert Prompt with Component Library Integration
+        instruction: Enhanced prompt for UX Expert including component library utilization and AI-assisted design decisions
+      - id: architect-prompt
+        title: Architect Prompt with Swiss Army Knife Integration
+        instruction: Enhanced prompt for Architect including MCP integration architecture, multi-repository coordination, and AI agent environment design
+      - id: initial-mcp-configuration
+        title: Initial MCP Configuration Script
+        instruction: Provide initial configuration scripts or commands needed to set up MCP integration for this specific project

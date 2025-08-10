@@ -1,0 +1,8 @@
+# User Preference Learning System
+preference_tracking:
+  enabled: true
+  feedback_reminders: true
+  weekly_reports: true
+tool_usage:
+  tracking: true
+  analytics: true
