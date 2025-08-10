@@ -1,36 +1,25 @@
-# Repo-Seed
+# Universal Project Foundation - Claude Code Repository
 
-A template repository for rapidly initializing new projects with best practices and standard configurations.
-
-## Purpose
-
-This repository serves as a seed template that can be quickly cloned and customized for new projects, providing:
-- Standard directory structure
-- Pre-configured development tools
-- Best practice documentation templates
-- CI/CD pipeline configurations
+**Repository Identity**: Claude Code Repository with BMAD planning integration for systematic development excellence.
 
 ## Quick Start
-
-1. Clone this repository
-2. Run initialization script
-3. Customize for your specific project needs
+1. Run setup: `python quick-setup.py`
+2. Planning: Use BMAD agents (@analyst, @pm, @architect)  
+3. Execution: Use Claude commands (/analyze, /implement, /build)
 
 ## Structure
-
 ```
-Repo-Seed/
-├── README.md           # Project documentation
-├── .gitignore         # Standard ignore patterns
-├── src/               # Source code directory
-├── tests/             # Test suite directory
-├── docs/              # Documentation
-└── scripts/           # Utility scripts
+foundation/           # BMAD Planning Layer
+intelligence/         # AAI Coordination & Roman Framework  
+workflows/           # Curated Development Tools
+config/              # Unified Configuration
+extensions/          # Advanced Features
 ```
 
-## License
+## Integration Workflow
+- **BMAD Planning** → **Claude Code Execution** 
+- Planning agents create requirements → Execution commands implement features
+- Roman XML framework bridges planning and execution
 
-MIT License - See LICENSE file for details
-
----
-Generated with AAI Intelligence Framework
+**File Count**: ~464 files (optimized from 270+)
+**PRD Template**: v3.0 with Swiss Army Knife integration
